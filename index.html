@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UZMARKET — Zamonaviy Online Do'kon</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ikonkalar uchun FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <i class="fas fa-shopping-bag"></i> UZ<span>MARKET</span>
+            </a>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Mahsulotlarni qidirish...">
+                <i class="fas fa-search"></i>
+            </div>
+
+            <button class="cart-btn" id="openCartBtn">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Savatcha</span>
+                <span class="cart-badge" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="badge">Yangi Mavsum 2026</span>
+                <h1>Eng zamonaviy gadjetlar va kiyimlar bir joyda</h1>
+                <p>Tezkor yetkazib berish va 100% sifat kafolati bilan xarid qiling.</p>
+                <a href="#productsSection" class="btn-primary">Xaridni boshlash</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80" alt="Quloqchin">
+            </div>
+        </div>
+    </section>
+
+    <!-- Asosiy qism: Filtrlar va Mahsulotlar -->
+    <main class="container main-section" id="productsSection">
+        <div class="controls-bar">
+            <div class="categories" id="categoryButtons">
+                <button class="cat-btn active" data-category="all">Hammasi</button>
+                <button class="cat-btn" data-category="electronics">Elektronika</button>
+                <button class="cat-btn" data-category="clothing">Kiyimlar</button>
+                <button class="cat-btn" data-category="accessories">Aksessuarlar</button>
+            </div>
+
+            <div class="sort-box">
+                <label for="sortSelect">Saralash:</label>
+                <select id="sortSelect">
+                    <option value="default">Standart</option>
+                    <option value="price-asc">Narx: Arzondan qimmatga</option>
+                    <option value="price-desc">Narx: Qimmatdan arzonga</option>
+                    <option value="rating">Yuqori reyting</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Mahsulotlar ro'yxati -->
+        <div class="products-grid" id="productsGrid">
+            <!-- JavaScript orqali to'ldiriladi -->
+        </div>
+    </main>
+
+    <!-- Savatcha (Yon panel / Drawer) -->
+    <div class="overlay" id="overlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h2>Savatchangiz</h2>
+            <button class="close-btn" id="closeCartBtn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Savatcha elementlari -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Jami summa:</span>
+                <strong id="cartTotal">0 so'm</strong>
+            </div>
+            <button class="btn-primary full-width" id="checkoutBtn">Buyurtma berish</button>
+        </div>
+    </aside>
+
+    <!-- Tezkor ko'rish (Quick View Modal) -->
+    <div class="modal" id="quickViewModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeQuickView"><i class="fas fa-times"></i></button>
+            <div class="modal-body" id="quickViewBody">
+                <!-- Mahsulot tafsilotlari -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Buyurtma berish oynasi (Checkout Modal) -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content small-modal">
+            <button class="close-modal" id="closeCheckout"><i class="fas fa-times"></i></button>
+            <h2>Buyurtmani rasmiylashtirish</h2>
+            <form id="checkoutForm" class="checkout-form">
+                <div class="form-group">
+                    <label>Ism va familiyangiz</label>
+                    <input type="text" required placeholder="Masalan: Sardor Alimov">
+                </div>
+                <div class="form-group">
+                    <label>Telefon raqamingiz</label>
+                    <input type="tel" required placeholder="+998 90 123 45 67">
+                </div>
+                <div class="form-group">
+                    <label>Yetkazib berish manzili</label>
+                    <textarea required rows="2" placeholder="Shahar, tuman, ko'cha..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary full-width">Tasdiqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Xabarnoma (Toast) -->
+    <div class="toast" id="toast">Mahsulot savatchaga qo'shildi!</div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 UZMARKET. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
